@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If the intersection is empty the added move remains illegal. This handles heap zero and all initial heaps below the least removal.",
+      "clause": "domain",
+      "conclusion": "For fixed heap h, intersect the original set with the positive integers at most h and adjoin h plus one. This preserves every reachable legal-move set and hence all payoffs by backward induction.",
+      "definitions": "List membership represents set membership, and natural numbers give exactly the nonnegative integer heaps.",
+      "dependencies": "Every legal move reduces the heap, so equality of legal-move sets at smaller heaps suffices to transport the outcome across representations.",
+      "hypotheses": "The list is nonempty, its elements are positive, and there are no repeated entries. Both comparisons use the same list and heap.",
+      "nonvacuity": "A singleton containing one is an admissible set, and the hypotheses also allow the five distinct removals used in the two counterexamples.",
+      "quantifiers": "The proposition is universal over the subtraction set, the initial heap and both positions of the switching player.",
+      "scope_and_credit": "The domain is from Section One and Definition Two of the original paper by Bhagat, Kulkarni, Larsson and Murali.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Swapping roles fixes both symmetric convention pairs and exchanges the two asymmetric pairs.",
+      "clause": "convention-pair",
+      "conclusion": "The four Boolean pairs encode the paper’s four settings with the first letter for the mover and the final letter for the opponent.",
+      "definitions": "The first Boolean denotes the current mover and the second denotes the other player. True signifies antagonistic and false signifies friendly.",
+      "dependencies": "The tabulated row and its projections distinguish the four Boolean pairs before a candidate uses the role swap.",
+      "hypotheses": "Player identities keep their original commitments as the turn alternates. The convention pair is indexed by turn order.",
+      "nonvacuity": "The encoding includes each of the four combinations and both mixed starting settings used in the question.",
+      "quantifiers": "Each player chooses a convention before play. All four pairs are tracked throughout backward induction.",
+      "scope_and_credit": "The four conventions and dual are explicitly introduced by the four original authors on page four in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A move that takes the full heap qualifies. At a zero heap no positive step can qualify.",
+      "clause": "legal-moves",
+      "conclusion": "The candidate list includes every legal removal with its payoff pair, and each listed candidate comes from such a removal.",
+      "definitions": "The filter uses a strictly positive step and a step at most the current heap, exactly the membership condition in Definition Two.",
+      "dependencies": "The previous payoff lookup uses a strictly smaller heap because the filter excludes zero and all steps above the current heap.",
+      "hypotheses": "Input membership restricts the permitted step sizes. The bounds also ensure that natural subtraction has the ordinary integer value.",
+      "nonvacuity": "For example a heap of one and the singleton containing one give an available move taking all pebbles.",
+      "quantifiers": "For each heap and each element of the common subtraction set, membership and the heap bound decide the available action.",
+      "scope_and_credit": "The admissible-removal condition is the symmetric subtraction rule of Section One and the set of moves in Definition Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and all positive heaps below the least removal are terminal. A move exactly exhausting the heap reaches the terminal case at zero.",
+      "clause": "terminal-payoffs",
+      "conclusion": "The outcome is the zero pair in this subgame regardless of which player would have been next to move.",
+      "definitions": "The empty candidate list is assigned the pair of zero further payoffs, which adds nothing to either player’s previous collection.",
+      "dependencies": "The candidate list is produced by mapping over the legal-step filter. Its emptiness therefore reaches the base case of the payoff selector.",
+      "hypotheses": "The legal-move set is empty precisely when the heap is below the minimum of the nonempty positive subtraction set.",
+      "nonvacuity": "The positive singleton containing two yields a terminal heap at one and a nonterminal heap at two.",
+      "quantifiers": "The terminal payoff rule applies to every convention pair at every heap that admits no legal removal.",
+      "scope_and_credit": "Definition Two on page four gives zero payoff in both coordinates for every convention when the heap is below the least removal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking the entire heap gives the removed amount and zero. The lookup fallback is unreachable for the strictly smaller heaps of legal moves.",
+      "clause": "continuation",
+      "conclusion": "The first candidate coordinate adds the current removal to the continuation’s second coordinate, and the current opponent receives its first coordinate.",
+      "definitions": "The other player becomes the next mover under the dual pair. Its second payoff is the current mover’s continuation, and its first payoff is the current opponent’s.",
+      "dependencies": "The candidates use the legal filter and dual, while the table grows from smaller heaps and stores outcomes for all four convention pairs.",
+      "hypotheses": "The considered step is positive and no greater than the heap, so the continuation heap has already been tabulated.",
+      "nonvacuity": "Asymmetric conventions really do exchange on a move, and a current mover taking the only available step receives that step.",
+      "quantifiers": "At each heap and for each convention pair the recurrence computes a candidate for every legal removal.",
+      "scope_and_credit": "The ordered pair and role reversal follow Definition Two on pages four and five of the paper by the four original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is returned directly. If two candidates share both payoffs they are interchangeable for the outcome pair.",
+      "clause": "optimal-selection",
+      "conclusion": "The fold selects the maximum obtainable own payoff and applies the correct extreme of the opponent payoff among ties at that maximum.",
+      "definitions": "First coordinates order the mover’s payoff. If they are equal the mover chooses the smaller opponent payoff when antagonistic and the larger one when friendly.",
+      "dependencies": "The fold uses the lexicographic preference of the mover’s convention, and equal preference in both directions entails equal coordinates.",
+      "hypotheses": "The candidate list under consideration is nonempty. For an empty list the independent terminal payoff rule applies.",
+      "nonvacuity": "A current mover can have multiple legal removals. Equal own payoffs with unequal opponent payoffs allow the two conventions to differ.",
+      "quantifiers": "The selector compares all legal candidate pairs in a subgame, independently of how the subtraction set was enumerated.",
+      "scope_and_credit": "Definition Two on pages four and five prescribes this minimum or maximum. Its footnote explains why residual ties preserve both payoffs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a terminal heap both payoffs are zero. The fourth item of Lemma Nine proves equality for every heap when the subtraction set has exactly two elements.",
+      "clause": "second-player-switch",
+      "conclusion": "The second player’s payoff after the switch must be at most their payoff before it. A strictly greater after-payoff would refute this conjunct.",
+      "definitions": "The second coordinate is the original second player’s payoff. Between the two convention pairs that player switches from friendly to antagonistic.",
+      "dependencies": "Both sides use the outcome computation of Definition Two, selecting the second coordinate after the full backward induction.",
+      "hypotheses": "The first player is antagonistic in both games. Heap and allowed removals are the same before and after the switch.",
+      "nonvacuity": "The fixed upstream certificate reports an admissible heap of one hundred twenty-two where the switch increases the second payoff by one.",
+      "quantifiers": "For every common admissible subtraction set and initial heap the second-player inequality is required as the first conjunct.",
+      "scope_and_credit": "This is the second player’s change from friendly to antagonistic while the first stays antagonistic in original Problem Six. The four authors posed it and Trureturing later supplied this counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a terminal heap both payoffs are zero. Lemma Nine gives equality for every heap when the subtraction set has exactly two elements.",
+      "clause": "first-player-switch",
+      "conclusion": "The first player’s payoff after the switch must be at most their payoff before it. A strictly greater after-payoff would refute this conjunct.",
+      "definitions": "The first coordinate is the original first player’s payoff. Between the two convention pairs that player switches from friendly to antagonistic.",
+      "dependencies": "Both sides use the outcome computation of Definition Two, selecting the first coordinate after the full backward induction.",
+      "hypotheses": "The second player is antagonistic in both games. Heap and allowed removals are the same before and after the switch.",
+      "nonvacuity": "The fixed upstream certificate reports an admissible heap of one hundred seventy-two where the switch increases the first payoff by one.",
+      "quantifiers": "For every common admissible subtraction set and initial heap the first-player inequality is required as the second conjunct.",
+      "scope_and_credit": "This is the first player’s change from friendly to antagonistic while the second stays antagonistic in original Problem Six. The four authors posed it and Trureturing later supplied this counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two symmetric pairs are fixed by the swap. The asymmetric pairs exchange at each move and return to the original order after two moves.",
+      "clause": "fixed-commitments",
+      "conclusion": "Changing the heap by a legal move exchanges which flag is first without changing either player’s committed rule.",
+      "definitions": "The role swap permutes existing Boolean flags to make the next mover first. The flags encode fixed friendly or antagonistic preferences of the same two players.",
+      "dependencies": "The candidate computation calls dual on the current convention, and choose consults the first flag when the mover’s payoff is tied.",
+      "hypotheses": "The commitments are deterministic and selected before the game. Both players choose moves according to their respective fixed preference.",
+      "nonvacuity": "The two mixed pairs are possible starting choices, and their alternating flags ensure a friendly player remains friendly on every one of that player’s turns.",
+      "quantifiers": "The commitment fixes each player’s convention throughout every reachable subgame, for each choice of the initial convention pair.",
+      "scope_and_credit": "Section One on pages one and two and Section Two on page four of the original four-author paper require precommitted uniform Markovian tie-breaking.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first row, for heap zero, uses empty legal-move lists and returns zero pairs. All subsequent terminal heaps have the same zero-pair rule.",
+      "clause": "equilibrium-outcome",
+      "conclusion": "By backward induction, each row uses the primary payoff maximum and the specified secondary preference on all optimal moves, giving the paper’s equilibrium payoff pair.",
+      "definitions": "The table grows by one heap at each recursion step, storing the four ordered pairs in the row. The outcome reads the row for the requested heap and convention.",
+      "dependencies": "The computation uses tabulate, nextRow, candidates, best, readTable and the role swap. A legal move strictly decreases the heap so the requested previous row exists.",
+      "hypotheses": "Legal removals are positive and at most the current heap. Thus every continuation outcome required in that row lies in an earlier row.",
+      "nonvacuity": "A positive singleton subtraction set permits heaps with legal moves. The later certificate evaluates the same outcome function on five positive distinct steps.",
+      "quantifiers": "For each admissible subtraction set, every nonnegative heap and each of the four convention pairs, the algorithm returns both players’ equilibrium totals.",
+      "scope_and_credit": "Definition Two on pages four and five of the original paper defines these payoffs by backward induction. The Trureturing certificate later proves the matching recurrence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1ae767d670b92a9ba368ae83f664052152eb658859dea88163d25b9108fb4834",
+  "repository": "lean4human/L4H-20261211-062002-DF1D-GainFromAntagonisticTieBreakingAgainstAnAntagonisticOpponent",
+  "reviewer_operation": "site-review-C2D4zDX_oJu0HsJJ_pmot5Mo_jt_wdQA1SNDGp8UCRI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Six ends Section Six on page thirteen and names both mixed-to-antagonistic changes in a single question. The preceding sentence identifies the direction of change and the no-positive-discrepancy claim. Sections One and Two give the positive subtraction moves, nonnegative heaps, role reversal, terminal outcomes and deterministic payoff optimization. The frozen manuscript and Lean target represent both comparisons, separately with each switching player’s coordinate and jointly under universal quantification. The earlier Conjecture Four and the preceding classification Problem Five have distinct starting settings or conclusions. The later fixed counterexamples address precisely the claim proposed in Problem Six.",
+  "source_digest": "d307a491e559938c4207c2795086d093c1dc18f52aa4bdd7b4ae395869bee95b",
+  "target_id": "proposition"
+}
