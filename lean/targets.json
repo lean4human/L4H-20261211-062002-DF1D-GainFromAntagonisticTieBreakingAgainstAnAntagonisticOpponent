@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-062002-DF1D-GainFromAntagonisticTieBreakingAgainstAnAntagonisticOpponent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S\\subseteq\\mathbb{Z}_{>0}$ be any nonempty subtraction set and $h\\in\\mathbb{Z}_{\\ge 0}$ any initial heap size. For a pair of tie-breaking conventions $X$, let $o_X^1(h)$ and $o_X^2(h)$ denote the first and second players' totals in pure subgame-perfect equilibrium. The first letter of $X$ gives the first player's convention and the last gives the second player's convention. Write $\\mathrm{F}$ for friendly tie-breaking and $\\mathrm{A}$ for antagonistic tie-breaking.\n\nIs it true that a player whose opponent already uses antagonistic tie-breaking can never strictly increase their own total by switching from friendly to antagonistic tie-breaking? Equivalently, do both inequalities hold for every $S$ and $h$?\n\n$$\no_{\\mathrm{AvA}}^2(h)\\le o_{\\mathrm{AvF}}^2(h),\\qquad\no_{\\mathrm{AvA}}^1(h)\\le o_{\\mathrm{FvA}}^1(h).\n$$",
+          "title": "Unilateral tie-breaking changes against an antagonistic opponent",
+          "value": "The question tests whether an already antagonistic opponent rules out a payoff gain from changing one's own deterministic tie-breaking convention. It asks separately about the first and second players in the same game model."
+        },
+        "zh": {
+          "statement": "设 $S\\subseteq\\mathbb{Z}_{>0}$ 为任意非空减法集，$h\\in\\mathbb{Z}_{\\ge 0}$ 为任意初始堆大小。给定一对同分择步规则 $X$，以 $o_X^1(h)$ 和 $o_X^2(h)$ 分别表示先手与后手在纯策略子博弈精炼均衡下的累计收益。$X$ 的首字母表示先手的规则，末字母表示后手的规则。用 $\\mathrm{F}$ 表示友善规则，用 $\\mathrm{A}$ 表示对抗规则。\n\n若对手已经采用对抗规则，友善玩家单方面改用对抗规则后，自己的累计收益是否一定不会严格增加？等价地，对每个 $S$ 和 $h$，下列两个不等式是否都成立？\n\n$$\no_{\\mathrm{AvA}}^2(h)\\le o_{\\mathrm{AvF}}^2(h),\\qquad\no_{\\mathrm{AvA}}^1(h)\\le o_{\\mathrm{FvA}}^1(h).\n$$",
+          "title": "面对对抗型对手时单方面改变同分择步规则",
+          "value": "本题考察对手已采用对抗规则时，单方面改变确定性同分择步规则是否仍能提高自身收益。题目在同一博弈模型中分别问先手与后手改变规则的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "Problem Six in Section Six, page thirteen. Definition Two in Section Two, pages four and five, gives the outcome function.",
+        "path": "README.md",
+        "prior_credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson and Divya Murali posed the question. The Trureturing team supplied counterexamples for both unilateral changes.",
+        "revision": "4f8334130505679d7ac8a01c3b67a9dbd2cd09d1",
+        "sha256": "d307a491e559938c4207c2795086d093c1dc18f52aa4bdd7b4ae395869bee95b"
+      },
+      "state": "preparing",
+      "target_digest": "f3d49050e49072d182e329bca669f1e221856b077c49508d72dc560601278a9b"
+    }
+  }
 }
