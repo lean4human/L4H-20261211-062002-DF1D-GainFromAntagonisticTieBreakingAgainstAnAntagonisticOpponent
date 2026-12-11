@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S\\subseteq\\mathbb{Z}_{>0}$ be any nonempty subtraction set and $h\\in\\mathbb{Z}_{\\ge 0}$ any initial heap size.",
+      "id": "domain",
+      "lean_fragment": "  ∀ (subtractions : List Nat), subtractions ≠ [] → (∀ step ∈ subtractions, 0 < step) →\n    subtractions.Nodup → ∀ heap : Nat,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first letter of $X$ gives the first player's convention and the last gives the second player's convention. Write $\\mathrm{F}$ for friendly tie-breaking and $\\mathrm{A}$ for antagonistic tie-breaking.",
+      "id": "convention-pair",
+      "lean_fragment": "abbrev SubtractionTieBreaking.Convention := Bool × Bool\n\ndef SubtractionTieBreaking.FvF : SubtractionTieBreaking.Convention := (false, false)\n\ndef SubtractionTieBreaking.AvF : SubtractionTieBreaking.Convention := (true, false)\n\ndef SubtractionTieBreaking.FvA : SubtractionTieBreaking.Convention := (false, true)\n\ndef SubtractionTieBreaking.AvA : SubtractionTieBreaking.Convention := (true, true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A removal of $s$ pebbles from a heap of size $h$ is legal when $s\\in S\\cap\\{1,\\ldots,h\\}$.",
+      "id": "legal-moves",
+      "lean_fragment": "subtractions.filter fun step => decide (0 < step ∧ step ≤ heap)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When no move is legal, the remaining payoff pair is $(0,0)$.",
+      "id": "terminal-payoffs",
+      "lean_fragment": "private def SubtractionTieBreaking.best (convention : SubtractionTieBreaking.Convention) : List (Nat × Nat) → Nat × Nat\n  | [] => (0, 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each heap the first coordinate refers to the player about to move. Write $d(X)$ for the pair of conventions with the two roles exchanged. The candidate payoff pair for a legal removal of $s$ is\n\n$$\n\\bigl(s+o_{d(X)}^2(h-s),\\ o_{d(X)}^1(h-s)\\bigr).\n$$",
+      "id": "continuation",
+      "lean_fragment": "  (SubtractionTieBreaking.legal subtractions heap).map fun step =>\n    let continuation := previous (heap - step) (SubtractionTieBreaking.dual convention)\n    (continuation.2 + step, continuation.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The mover chooses a candidate that maximizes their own payoff. Among candidates tied at that maximum, a friendly mover maximizes the other player's payoff and an antagonistic mover minimizes it.",
+      "id": "optimal-selection",
+      "lean_fragment": "  if left.1 > right.1 then left\n  else if left.1 < right.1 then right\n  else if convention.1 then\n    if left.2 ≤ right.2 then left else right\n  else if right.2 ≤ left.2 then left else right",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "o_{\\mathrm{AvA}}^2(h)\\le o_{\\mathrm{AvF}}^2(h),\\qquad",
+      "id": "second-player-switch",
+      "lean_fragment": "      (SubtractionTieBreaking.outcome subtractions SubtractionTieBreaking.AvA heap).2 ≤\n        (SubtractionTieBreaking.outcome subtractions SubtractionTieBreaking.AvF heap).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "o_{\\mathrm{AvA}}^1(h)\\le o_{\\mathrm{FvA}}^1(h).",
+      "id": "first-player-switch",
+      "lean_fragment": "      (SubtractionTieBreaking.outcome subtractions SubtractionTieBreaking.AvA heap).1 ≤\n        (SubtractionTieBreaking.outcome subtractions SubtractionTieBreaking.FvA heap).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each player commits to a deterministic tie-breaking convention before play and uses it throughout the game.",
+      "id": "fixed-commitments",
+      "lean_fragment": "def SubtractionTieBreaking.dual (convention : SubtractionTieBreaking.Convention) : SubtractionTieBreaking.Convention := Prod.swap convention",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a pair of tie-breaking conventions $X$, let $o_X^1(h)$ and $o_X^2(h)$ denote the first and second players' totals in pure subgame-perfect equilibrium.",
+      "id": "equilibrium-outcome",
+      "lean_fragment": "def SubtractionTieBreaking.outcome (subtractions : List Nat) (convention : SubtractionTieBreaking.Convention) (heap : Nat) : Nat × Nat :=\n  SubtractionTieBreaking.readTable (SubtractionTieBreaking.tabulate subtractions (heap + 1)) heap convention",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f8334130505679d7ac8a01c3b67a9dbd2cd09d1",
+  "reading": {
+    "en": {
+      "contribution": "The formalization defines the four committed tie-breaking pairs by backward induction. It asks, for every nonempty set of positive removals and every nonnegative initial heap, whether each of the two possible switches leaves the switching player’s payoff at most what it was before.",
+      "credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson and Divya Murali pose Problem Six in Section Six of the second arXiv version of Tie-breaking in self interest cumulative subtraction games. The Trureturing team subsequently supplied counterexamples for the first and second players.",
+      "motivation": "Local tie-breaking changes can affect earlier optimal moves and change a player’s eventual payoff. The paper asks whether a player can still benefit from switching to antagonistic tie-breaking when the other player already uses it.",
+      "statement": "Let $S\\subseteq\\mathbb{Z}_{>0}$ be any nonempty subtraction set and $h\\in\\mathbb{Z}_{\\ge 0}$ any initial heap size. For a pair of tie-breaking conventions $X$, let $o_X^1(h)$ and $o_X^2(h)$ denote the first and second players' totals in pure subgame-perfect equilibrium. The first letter of $X$ gives the first player's convention and the last gives the second player's convention. Write $\\mathrm{F}$ for friendly tie-breaking and $\\mathrm{A}$ for antagonistic tie-breaking.\n\nIs it true that a player whose opponent already uses antagonistic tie-breaking can never strictly increase their own total by switching from friendly to antagonistic tie-breaking? Equivalently, do both inequalities hold for every $S$ and $h$?\n\n$$\no_{\\mathrm{AvA}}^2(h)\\le o_{\\mathrm{AvF}}^2(h),\\qquad\no_{\\mathrm{AvA}}^1(h)\\le o_{\\mathrm{FvA}}^1(h).\n$$",
+      "title": "Unilateral tie-breaking changes against an antagonistic opponent"
+    },
+    "zh": {
+      "contribution": "形式化通过逆向归纳定义四种预先承诺的规则对。对每个非空正整数减法集及每个非负整数初始堆，分别询问先手和后手单方面改用对抗规则后，其自身收益是否至多等于改换前。",
+      "credit": "Anjali Bhagat、Tanmay Kulkarni、Urban Larsson 与 Divya Murali 在其累计减法博弈论文的 arXiv 第二版第六节提出问题六。Trureturing 团队随后对先手和后手的两种改换分别给出反例。",
+      "motivation": "同分时的局部择步方式会改变早先局面的最优动作，进而影响整局累计收益。原论文询问对手已经采用对抗规则时，友善玩家改用对抗规则是否仍能获益。",
+      "statement": "设 $S\\subseteq\\mathbb{Z}_{>0}$ 为任意非空减法集，$h\\in\\mathbb{Z}_{\\ge 0}$ 为任意初始堆大小。给定一对同分择步规则 $X$，以 $o_X^1(h)$ 和 $o_X^2(h)$ 分别表示先手与后手在纯策略子博弈精炼均衡下的累计收益。$X$ 的首字母表示先手的规则，末字母表示后手的规则。用 $\\mathrm{F}$ 表示友善规则，用 $\\mathrm{A}$ 表示对抗规则。\n\n若对手已经采用对抗规则，友善玩家单方面改用对抗规则后，自己的累计收益是否一定不会严格增加？等价地，对每个 $S$ 和 $h$，下列两个不等式是否都成立？\n\n$$\no_{\\mathrm{AvA}}^2(h)\\le o_{\\mathrm{AvF}}^2(h),\\qquad\no_{\\mathrm{AvA}}^1(h)\\le o_{\\mathrm{FvA}}^1(h).\n$$",
+      "title": "面对对抗型对手时单方面改变同分择步规则"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062002-DF1D-GainFromAntagonisticTieBreakingAgainstAnAntagonisticOpponent",
+  "review_scope": {
+    "boundary_cases": "At heap zero or any heap below all allowed removals, every payoff pair is zero. A removal of the entire heap is allowed and has zero continuation. If several optimal moves also tie on the opponent’s payoff, all those moves induce the same pair.",
+    "correspondence": {
+      "conclusion": "The second player’s payoff under both antagonistic conventions is at most that under the first-antagonistic and second-friendly conventions. The first player’s payoff under both antagonistic conventions is at most that under the first-friendly and second-antagonistic conventions.",
+      "correspondence": "At any heap, the first coordinate belongs to the next mover. For a fixed initial heap even an infinite subtraction set has the same legal moves as its restriction to that heap enlarged by one unused positive move. Selection is independent of the enumeration because equal priority in both criteria means equal payoff pairs.",
+      "definitions": "A positive legal removal is credited to the mover. Each move shrinks the heap and interchanges the mover and the opponent, so the continuation convention pair and payoff coordinates are exchanged. The mover primarily maximizes their own payoff and uses the declared direction on the opponent’s payoff for ties.",
+      "hypotheses": "Both comparisons share a nonempty positive subtraction set and a nonnegative integer initial heap. The Lean list is positive and duplicate-free and represents the legal moves seen by every reachable subgame.",
+      "reviewer": "site-review-C2D4zDX_oJu0HsJJ_pmot5Mo_jt_wdQA1SNDGp8UCRI",
+      "scope": "This covers both unilateral changes in Problem Six. The two-action equalities in Lemma Nine cover a special case. Conjecture Four compares both-friendly play against both-antagonistic play, and Problem Five asks for classification of profitable changes starting from both-friendly play.",
+      "source_statement": "Problem Six on page thirteen of the second arXiv version asks whether either player can obtain a positive discrepancy when changing the mixed convention pair to the both-antagonistic pair. Section One defines the game and Section Two defines the outcomes."
+    },
+    "dependencies": "The target uses natural numbers, Boolean convention flags, pairs and finite lists, with smaller heaps tabulated in increasing order. Its game semantics come from Definition Two of the source paper, and the later counterexamples are separate proof evidence.",
+    "domains": "A duplicate-free nonempty list of positive natural numbers encodes an unordered set of removals. For a fixed heap, adjoining any removal strictly exceeding that heap ensures a nonempty finite representation without altering legal moves anywhere in the game tree.",
+    "nonvacuity": "The domain allows even a single removal and heaps of arbitrary size. The fixed certificate uses five positive distinct removals, and hence both documented examples satisfy the hypotheses.",
+    "preparer": "site-publication-4f8334130505679d7ac8a01c3b67a9dbd2cd09d1",
+    "reviewer": "site-review-C2D4zDX_oJu0HsJJ_pmot5Mo_jt_wdQA1SNDGp8UCRI",
+    "source_sha256": "d307a491e559938c4207c2795086d093c1dc18f52aa4bdd7b4ae395869bee95b",
+    "target_digest": "f3d49050e49072d182e329bca669f1e221856b077c49508d72dc560601278a9b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anjali Bhagat",
+      "Tanmay Kulkarni",
+      "Urban Larsson",
+      "Divya Murali"
+    ],
+    "locator": "Problem Six in Section Six, page thirteen. Definition Two in Section Two, pages four and five, gives the outcome function.",
+    "path": "README.md",
+    "prior_credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson and Divya Murali posed the question. The Trureturing team supplied counterexamples for both unilateral changes.",
+    "revision": "4f8334130505679d7ac8a01c3b67a9dbd2cd09d1",
+    "sha256": "d307a491e559938c4207c2795086d093c1dc18f52aa4bdd7b4ae395869bee95b"
+  },
+  "source_digest": "d307a491e559938c4207c2795086d093c1dc18f52aa4bdd7b4ae395869bee95b",
+  "sources": {
+    "README.md": {
+      "sha256": "d307a491e559938c4207c2795086d093c1dc18f52aa4bdd7b4ae395869bee95b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Each Boolean states whether its player uses antagonistic tie-breaking. The mover is first. -/\nabbrev SubtractionTieBreaking.Convention := Bool × Bool\n\ndef SubtractionTieBreaking.FvF : SubtractionTieBreaking.Convention := (false, false)\n\ndef SubtractionTieBreaking.AvF : SubtractionTieBreaking.Convention := (true, false)\n\ndef SubtractionTieBreaking.FvA : SubtractionTieBreaking.Convention := (false, true)\n\ndef SubtractionTieBreaking.AvA : SubtractionTieBreaking.Convention := (true, true)\n\n/-- After a move, exchange the roles of the players. -/\ndef SubtractionTieBreaking.dual (convention : SubtractionTieBreaking.Convention) : SubtractionTieBreaking.Convention := Prod.swap convention\n\nprivate def SubtractionTieBreaking.choose (convention : SubtractionTieBreaking.Convention) (left right : Nat × Nat) : Nat × Nat :=\n  if left.1 > right.1 then left\n  else if left.1 < right.1 then right\n  else if convention.1 then\n    if left.2 ≤ right.2 then left else right\n  else if right.2 ≤ left.2 then left else right\n\nprivate def SubtractionTieBreaking.best (convention : SubtractionTieBreaking.Convention) : List (Nat × Nat) → Nat × Nat\n  | [] => (0, 0)\n  | first :: rest => if rest.isEmpty then first else SubtractionTieBreaking.choose convention first (SubtractionTieBreaking.best convention rest)\n\n/-- The four outcome pairs at a single heap size. -/\nprivate abbrev SubtractionTieBreaking.Row := ((Nat × Nat) × (Nat × Nat)) × ((Nat × Nat) × (Nat × Nat))\n\nprivate def SubtractionTieBreaking.zeroRow : SubtractionTieBreaking.Row := (((0, 0), (0, 0)), ((0, 0), (0, 0)))\n\nprivate def SubtractionTieBreaking.lookup : List SubtractionTieBreaking.Row → Nat → SubtractionTieBreaking.Row\n  | [], _ => SubtractionTieBreaking.zeroRow\n  | row :: _, 0 => row\n  | _ :: rest, heap + 1 => SubtractionTieBreaking.lookup rest heap\n\nprivate def SubtractionTieBreaking.readRow (row : SubtractionTieBreaking.Row) (convention : SubtractionTieBreaking.Convention) : Nat × Nat :=\n  if convention.1 then (if convention.2 then row.2.2 else row.2.1)\n  else (if convention.2 then row.1.2 else row.1.1)\n\nprivate def SubtractionTieBreaking.readTable (table : List SubtractionTieBreaking.Row) (heap : Nat) (convention : SubtractionTieBreaking.Convention) : Nat × Nat :=\n  SubtractionTieBreaking.readRow (SubtractionTieBreaking.lookup table heap) convention\n\nprivate def SubtractionTieBreaking.legal (subtractions : List Nat) (heap : Nat) : List Nat :=\n  subtractions.filter fun step => decide (0 < step ∧ step ≤ heap)\n\nprivate def SubtractionTieBreaking.candidates (subtractions : List Nat) (heap : Nat) (convention : SubtractionTieBreaking.Convention)\n    (previous : Nat → SubtractionTieBreaking.Convention → Nat × Nat) : List (Nat × Nat) :=\n  (SubtractionTieBreaking.legal subtractions heap).map fun step =>\n    let continuation := previous (heap - step) (SubtractionTieBreaking.dual convention)\n    (continuation.2 + step, continuation.1)\n\nprivate def SubtractionTieBreaking.nextRow (subtractions : List Nat) (heap : Nat) (table : List SubtractionTieBreaking.Row) : SubtractionTieBreaking.Row :=\n  let entry := fun convention =>\n    SubtractionTieBreaking.best convention (SubtractionTieBreaking.candidates subtractions heap convention (SubtractionTieBreaking.readTable table))\n  ((entry SubtractionTieBreaking.FvF, entry SubtractionTieBreaking.FvA), (entry SubtractionTieBreaking.AvF, entry SubtractionTieBreaking.AvA))\n\nprivate def SubtractionTieBreaking.tabulate (subtractions : List Nat) : Nat → List SubtractionTieBreaking.Row\n  | 0 => []\n  | heap + 1 => let previous := SubtractionTieBreaking.tabulate subtractions heap\n    previous ++ [SubtractionTieBreaking.nextRow subtractions heap previous]\n\n/-- The optimal cumulative payoffs of the mover and the other player. -/\ndef SubtractionTieBreaking.outcome (subtractions : List Nat) (convention : SubtractionTieBreaking.Convention) (heap : Nat) : Nat × Nat :=\n  SubtractionTieBreaking.readTable (SubtractionTieBreaking.tabulate subtractions (heap + 1)) heap convention\n\n/-- Problem Six proposes that switching to AvA never benefits the player who switches. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (subtractions : List Nat), subtractions ≠ [] → (∀ step ∈ subtractions, 0 < step) →\n    subtractions.Nodup → ∀ heap : Nat,\n      (SubtractionTieBreaking.outcome subtractions SubtractionTieBreaking.AvA heap).2 ≤\n        (SubtractionTieBreaking.outcome subtractions SubtractionTieBreaking.AvF heap).2 ∧\n      (SubtractionTieBreaking.outcome subtractions SubtractionTieBreaking.AvA heap).1 ≤\n        (SubtractionTieBreaking.outcome subtractions SubtractionTieBreaking.FvA heap).1\n",
+    "state": "preparing",
+    "target_digest": "f3d49050e49072d182e329bca669f1e221856b077c49508d72dc560601278a9b"
+  },
+  "target_id": "proposition"
+}

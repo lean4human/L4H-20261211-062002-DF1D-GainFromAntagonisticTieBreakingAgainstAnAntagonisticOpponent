@@ -24,6 +24,30 @@
           "value": "本题考察对手已采用对抗规则时，单方面改变确定性同分择步规则是否仍能提高自身收益。题目在同一博弈模型中分别问先手与后手改变规则的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "At heap zero or any heap below all allowed removals, every payoff pair is zero. A removal of the entire heap is allowed and has zero continuation. If several optimal moves also tie on the opponent’s payoff, all those moves induce the same pair.",
+        "correspondence": {
+          "conclusion": "The second player’s payoff under both antagonistic conventions is at most that under the first-antagonistic and second-friendly conventions. The first player’s payoff under both antagonistic conventions is at most that under the first-friendly and second-antagonistic conventions.",
+          "correspondence": "At any heap, the first coordinate belongs to the next mover. For a fixed initial heap even an infinite subtraction set has the same legal moves as its restriction to that heap enlarged by one unused positive move. Selection is independent of the enumeration because equal priority in both criteria means equal payoff pairs.",
+          "definitions": "A positive legal removal is credited to the mover. Each move shrinks the heap and interchanges the mover and the opponent, so the continuation convention pair and payoff coordinates are exchanged. The mover primarily maximizes their own payoff and uses the declared direction on the opponent’s payoff for ties.",
+          "hypotheses": "Both comparisons share a nonempty positive subtraction set and a nonnegative integer initial heap. The Lean list is positive and duplicate-free and represents the legal moves seen by every reachable subgame.",
+          "reviewer": "site-review-C2D4zDX_oJu0HsJJ_pmot5Mo_jt_wdQA1SNDGp8UCRI",
+          "scope": "This covers both unilateral changes in Problem Six. The two-action equalities in Lemma Nine cover a special case. Conjecture Four compares both-friendly play against both-antagonistic play, and Problem Five asks for classification of profitable changes starting from both-friendly play.",
+          "source_statement": "Problem Six on page thirteen of the second arXiv version asks whether either player can obtain a positive discrepancy when changing the mixed convention pair to the both-antagonistic pair. Section One defines the game and Section Two defines the outcomes."
+        },
+        "dependencies": "The target uses natural numbers, Boolean convention flags, pairs and finite lists, with smaller heaps tabulated in increasing order. Its game semantics come from Definition Two of the source paper, and the later counterexamples are separate proof evidence.",
+        "domains": "A duplicate-free nonempty list of positive natural numbers encodes an unordered set of removals. For a fixed heap, adjoining any removal strictly exceeding that heap ensures a nonempty finite representation without altering legal moves anywhere in the game tree.",
+        "evidence": {
+          "audit_sha256": "0f5e17a719c2060488210b42d6fd887124de752bd15ae2c08fa4005aa6a99f9d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1ae767d670b92a9ba368ae83f664052152eb658859dea88163d25b9108fb4834"
+        },
+        "nonvacuity": "The domain allows even a single removal and heaps of arbitrary size. The fixed certificate uses five positive distinct removals, and hence both documented examples satisfy the hypotheses.",
+        "preparer": "site-publication-4f8334130505679d7ac8a01c3b67a9dbd2cd09d1",
+        "reviewer": "site-review-C2D4zDX_oJu0HsJJ_pmot5Mo_jt_wdQA1SNDGp8UCRI",
+        "source_sha256": "d307a491e559938c4207c2795086d093c1dc18f52aa4bdd7b4ae395869bee95b",
+        "target_digest": "f3d49050e49072d182e329bca669f1e221856b077c49508d72dc560601278a9b"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "4f8334130505679d7ac8a01c3b67a9dbd2cd09d1",
         "sha256": "d307a491e559938c4207c2795086d093c1dc18f52aa4bdd7b4ae395869bee95b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f3d49050e49072d182e329bca669f1e221856b077c49508d72dc560601278a9b"
     }
   }
