@@ -1,6 +1,5 @@
 import Target
 
-set_option maxRecDepth 100000 in
 private theorem witness_values :
     SubtractionTieBreaking.outcome [7, 12, 13, 38, 50] SubtractionTieBreaking.AvF 122 =
       (64, 57) ∧
